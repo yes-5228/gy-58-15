@@ -276,15 +276,53 @@ select {
 
 .settlement-box {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px 14px;
+  gap: 10px;
   padding: 14px;
   border: 1px solid #dfe7e2;
   background: #f7faf8;
 }
 
-.settlement-box strong {
-  text-align: right;
+.settlement-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.settlement-row span {
+  color: #60726c;
+  font-size: 13px;
+}
+
+.settlement-row strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.settlement-row.original strong {
+  color: #60726c;
+  text-decoration: line-through;
+  font-weight: 600;
+}
+
+.settlement-row.discount strong {
+  color: #d97706;
+}
+
+.settlement-row.payable {
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5d0;
+}
+
+.settlement-row.payable span {
+  font-weight: 700;
+  color: #1a2421;
+}
+
+.settlement-row.payable strong {
+  font-size: 20px;
+  color: #0f6f58;
+  font-weight: 800;
 }
 
 .primary-action {
@@ -321,6 +359,20 @@ select {
 
 .amount-block {
   text-align: right;
+  display: grid;
+  gap: 2px;
+}
+
+.amount-block .amount-original {
+  color: #94a39d;
+  text-decoration: line-through;
+  font-size: 12px;
+}
+
+.amount-block .amount-discount {
+  color: #d97706;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .status-pill {

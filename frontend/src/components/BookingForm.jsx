@@ -2,7 +2,12 @@ import { CreditCard } from 'lucide-react'
 
 export function BookingForm({ members, selectedSlot, contactName, memberId, onContactName, onMemberId, onSubmit }) {
   const member = members.find((item) => item.id === Number(memberId))
-  const amount = selectedSlot && member ? (selectedSlot.price * member.discount_rate).toFixed(2) : '0.00'
+
+  const originalAmount = selectedSlot ? selectedSlot.price : 0
+  const discountRate = member ? member.discount_rate : 1
+  const discountAmount = selectedSlot && member ? originalAmount * (1 - discountRate) : 0
+  const payableAmount = selectedSlot && member ? originalAmount * discountRate : 0
+  const discountSource = member ? `${member.level}会员 · ${(discountRate * 10).toFixed(1)}折` : ''
 
   return (
     <section className="panel booking-panel">
@@ -26,10 +31,24 @@ export function BookingForm({ members, selectedSlot, contactName, memberId, onCo
           </select>
         </label>
         <div className="settlement-box">
-          <span>当前时段</span>
-          <strong>{selectedSlot ? selectedSlot.label : '请选择可预约时段'}</strong>
-          <span>应付金额</span>
-          <strong>¥{amount}</strong>
+          <div className="settlement-row">
+            <span>当前时段</span>
+            <strong>{selectedSlot ? selectedSlot.label : '请选择可预约时段'}</strong>
+          </div>
+          <div className="settlement-row original">
+            <span>原价</span>
+            <strong>¥{originalAmount.toFixed(2)}</strong>
+          </div>
+          {discountAmount > 0 && (
+            <div className="settlement-row discount">
+              <span>优惠折扣（{discountSource}）</span>
+              <strong>-¥{discountAmount.toFixed(2)}</strong>
+            </div>
+          )}
+          <div className="settlement-row payable">
+            <span>应付金额</span>
+            <strong>¥{payableAmount.toFixed(2)}</strong>
+          </div>
         </div>
         <button className="primary-action" type="submit" disabled={!selectedSlot || !contactName.trim()}>
           提交预约
